@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: kanban_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: kanban_db
+      MYSQL_USER: kanbanuser
+      MYSQL_PASSWORD: kanbanpass
+    ports:
+      - "3310:3306"  # Port 3308 untuk tidak conflict
+    volumes:
+      - kanban_mysql_data:/var/lib/mysql
+
+volumes:
+  kanban_mysql_data:
